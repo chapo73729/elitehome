@@ -1,18 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Loader } from "@/components/loader/Loader";
 import { Hero } from "@/components/sections/Hero";
 import { Cinematic } from "@/components/sections/Cinematic";
-import { AICore } from "@/components/sections/AICore";
-import { GlobalNetwork } from "@/components/sections/GlobalNetwork";
-import { Partners } from "@/components/sections/Partners";
-import { Industries } from "@/components/sections/Industries";
-import { CyberSecurity } from "@/components/sections/CyberSecurity";
-import { Team } from "@/components/sections/Team";
-import { Contact } from "@/components/sections/Contact";
 import { GutterRuler } from "@/components/layout/GutterRuler";
 import { Seam } from "@/components/layout/Seam";
+
+/* Below-the-fold sections load as their own chunks (SSR HTML is unchanged —
+   ssr:true keeps them in the server output). This pulls their weight — the
+   world-map dot matrix, the siege scene glue, the brief flow — out of the
+   page's critical JS without any visual difference. */
+const AICore = dynamic(() => import("@/components/sections/AICore").then((m) => m.AICore));
+const GlobalNetwork = dynamic(() => import("@/components/sections/GlobalNetwork").then((m) => m.GlobalNetwork));
+const Partners = dynamic(() => import("@/components/sections/Partners").then((m) => m.Partners));
+const Industries = dynamic(() => import("@/components/sections/Industries").then((m) => m.Industries));
+const CyberSecurity = dynamic(() => import("@/components/sections/CyberSecurity").then((m) => m.CyberSecurity));
+const Team = dynamic(() => import("@/components/sections/Team").then((m) => m.Team));
+const Contact = dynamic(() => import("@/components/sections/Contact").then((m) => m.Contact));
 
 /**
  * Homepage experience — a tight, cinematic flow over one continuous world.

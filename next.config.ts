@@ -102,6 +102,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Heavy static assets: filenames are unversioned and occasionally
+      // replaced in place, so cache for a day and serve stale while a
+      // background revalidation picks up any replacement.
+      {
+        source: "/:prefix(media|audio|team|images|partners)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
     ];
   },
 };

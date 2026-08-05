@@ -16,6 +16,8 @@ export type Insight = {
   date: string; // ISO
   readingMinutes: number;
   accent: string;
+  /** Language-neutral internal path this piece naturally leads to. */
+  related?: string;
   body: { heading: string; paragraphs: string[] }[];
 };
 
@@ -28,6 +30,7 @@ export type InsightL10n = Pick<
 export const INSIGHTS: Insight[] = [
   {
     slug: "engineering-for-the-long-horizon",
+    related: "/services/software",
     category: "Engineering",
     title: "Engineering software that lasts",
     excerpt:
@@ -61,6 +64,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "making-ai-dependable-in-production",
+    related: "/services/ai",
     category: "Data & AI",
     title: "Making AI dependable in production",
     excerpt:
@@ -94,6 +98,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "one-team-four-poles",
+    related: "/approach",
     category: "Studio",
     title: "One team, four poles.",
     excerpt:
@@ -120,6 +125,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "hardening-a-public-web-platform",
+    related: "/security",
     category: "Security",
     title: "The hardening checklist we apply to our own site",
     excerpt:
@@ -169,6 +175,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "threat-modelling-for-small-teams",
+    related: "/security",
     category: "Security",
     title: "Threat modelling for small teams: a 90-minute method",
     excerpt:

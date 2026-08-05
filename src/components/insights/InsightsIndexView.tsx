@@ -41,7 +41,11 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 export function InsightsIndexView() {
   const lang = useLang();
   const t = T[lang];
-  const posts = INSIGHTS.map((p) => localizeInsight(p, lang));
+  // newest first — the freshest thinking leads; entry numerals stay tied to
+  // the canonical array so they keep matching the article pages.
+  const posts = [...INSIGHTS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((p) => localizeInsight(p, lang));
   const count = pad2(posts.length);
 
   return (
@@ -98,7 +102,7 @@ export function InsightsIndexView() {
                   className="group grid items-baseline gap-x-6 gap-y-2 py-8 md:grid-cols-12 md:py-10"
                 >
                   <span className="font-mono text-xs text-accent tabular-nums md:col-span-1">
-                    {pad2(i + 1)}
+                    {pad2(INSIGHTS.findIndex((x) => x.slug === post.slug) + 1)}
                   </span>
                   <span
                     className="font-mono text-[0.65rem] uppercase tracking-[0.25em] md:col-span-2"

@@ -99,8 +99,9 @@ export function FilmPanel({
             aria-label={caption}
             onClick={reduced ? undefined : tapToPlay}
           >
-            <source src={`${base}.mp4`} type="video/mp4" />
+            {/* webm first — smaller for every panel; browsers fall through by type */}
             <source src={`${base}.webm`} type="video/webm" />
+            <source src={`${base}.mp4`} type="video/mp4" />
           </video>
 
           {/* tap-to-play affordance — only shown if autoplay was refused */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useContent } from "@/lib/content";
 import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
@@ -39,14 +40,12 @@ function Portrait({ member }: { member: Member }) {
   return (
     <div className="spot-card lit-top relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-chalk/10 bg-[#0a0b0d]">
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={src}
           alt={`${member.name} — ${member.role}`}
-          width={480}
-          height={600}
-          loading="lazy"
-          decoding="async"
+          width={640}
+          height={800}
+          sizes="(min-width: 768px) 33vw, 100vw"
           className="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] group-hover:grayscale-0"
         />
       ) : (

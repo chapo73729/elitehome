@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { PageHeaderFX } from "@/components/ui/PageHeaderFX";
 import { Reveal } from "@/components/ui/Reveal";
@@ -157,18 +158,14 @@ export function AboutView() {
           <Reveal>
             <figure>
               <div className="relative overflow-hidden">
-                <picture>
-                  <source media="(max-width: 640px)" srcSet="/images/studio-sm.webp" />
-                  <img
-                    src="/images/studio.webp"
-                    alt={t.photoAlt}
-                    width={1600}
-                    height={1062}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full object-cover saturate-[0.85]"
-                  />
-                </picture>
+                <Image
+                  src="/images/studio.webp"
+                  alt={t.photoAlt}
+                  width={1600}
+                  height={1062}
+                  sizes="100vw"
+                  className="h-auto w-full object-cover saturate-[0.85]"
+                />
                 {/* dark wash so the warm photograph sits in the void */}
                 <div
                   aria-hidden

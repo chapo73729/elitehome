@@ -392,7 +392,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     <AnimatePresence>
       {!hidden && (
         <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-void"
+          className="boot-overlay fixed inset-0 z-[200] flex items-center justify-center bg-void"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           animate={

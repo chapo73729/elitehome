@@ -264,8 +264,8 @@ function CraftFilm() {
       preload="metadata"
       poster="/media/craft-poster.jpg"
     >
-      <source src="/media/craft.mp4" type="video/mp4" />
       <source src="/media/craft.webm" type="video/webm" />
+      <source src="/media/craft.mp4" type="video/mp4" />
     </video>
   );
 }

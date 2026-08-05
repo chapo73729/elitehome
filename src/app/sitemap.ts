@@ -9,37 +9,34 @@ import { locales } from "@/lib/i18n";
  * alternates linking the locale variants together.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
+  // lastModified is only emitted where we have a REAL date (insight posts).
+  // Stamping build time on every URL teaches crawlers to ignore the field.
   type Entry = {
     path: string;
-    lastModified: Date;
+    lastModified?: Date;
     changeFrequency: "weekly" | "monthly" | "yearly";
     priority: number;
   };
 
   const entries: Entry[] = [
-    { path: "", lastModified: now, changeFrequency: "monthly", priority: 1 },
-    { path: "/services", lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { path: "", changeFrequency: "monthly", priority: 1 },
+    { path: "/services", changeFrequency: "monthly", priority: 0.9 },
     ...INDUSTRIES.map((i) => ({
       path: `/services/${i.id}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     ...["about", "approach", "work", "careers", "contact", "security"].map((p) => ({
       path: `/${p}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...WORK.map((w) => ({
       path: `/work/${w.slug}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    { path: "/insights", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { path: "/insights", changeFrequency: "weekly", priority: 0.7 },
     ...INSIGHTS.map((i) => ({
       path: `/insights/${i.slug}`,
       lastModified: new Date(i.date),
@@ -48,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...["imprint", "privacy", "terms"].map((p) => ({
       path: `/legal/${p}`,
-      lastModified: now,
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
@@ -57,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return entries.flatMap((e) =>
     locales.map((locale) => ({
       url: `${SITE.url}/${locale}${e.path}`,
-      lastModified: e.lastModified,
+      ...(e.lastModified ? { lastModified: e.lastModified } : {}),
       changeFrequency: e.changeFrequency,
       priority: e.priority,
       alternates: {

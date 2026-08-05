@@ -17,6 +17,20 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   loading: () => <div className="absolute inset-0 bg-void" />,
 });
 
+// Warm the three.js chunk while the boot animation plays — the network is
+// idle during those ~4s, and next/dynamic reuses the in-flight module, so
+// the scene resolves instantly once the visibility gate mounts it.
+if (typeof window !== "undefined") {
+  const warm = () => {
+    import("@/components/three/HeroScene").catch(() => {});
+  };
+  if ("requestIdleCallback" in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(warm, { timeout: 500 });
+  } else {
+    setTimeout(warm, 200);
+  }
+}
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero({ ready }: { ready: boolean }) {

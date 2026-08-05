@@ -3,7 +3,7 @@
    reliable on every device, no matter the model.
 
    1) MUSIC BED — a plain looping <audio> element (the licensed
-      /audio/ambient.mp3, used with the artist's written permission
+      /audio/ambient.m4a (AAC 64k), used with the artist's written permission
       for website-background use). A native media element is the ONE
       playback path that works everywhere: it plays over the iOS
       hardware mute switch (Web Audio does not), it is never affected
@@ -122,7 +122,7 @@ class AudioManager {
 
   private ensureMusic(): HTMLAudioElement {
     if (this.music) return this.music;
-    const a = new Audio("/audio/ambient.mp3");
+    const a = new Audio("/audio/ambient.m4a");
     a.loop = true;
     a.preload = "auto";
     a.setAttribute("playsinline", "");

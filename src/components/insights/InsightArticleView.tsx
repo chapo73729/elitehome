@@ -12,11 +12,13 @@ const T = {
     back: "← Insights",
     minRead: "min read",
     keepReading: "Keep reading",
+    goFurther: "Go further",
   },
   fr: {
     back: "← Perspectives",
     minRead: "min de lecture",
     keepReading: "Poursuivre la lecture",
+    goFurther: "Aller plus loin",
   },
 };
 
@@ -39,7 +41,10 @@ export function InsightArticleView({ slug }: { slug: string }) {
   const post = localizeInsight(base, lang);
   const num = pad2(INSIGHTS.findIndex((i) => i.slug === post.slug) + 1);
 
-  const more = INSIGHTS.filter((i) => i.slug !== post.slug)
+  // the two most recent OTHER posts — so new articles get inbound links
+  const more = [...INSIGHTS]
+    .filter((i) => i.slug !== post.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 2)
     .map((p) => localizeInsight(p, lang));
 
@@ -132,6 +137,18 @@ export function InsightArticleView({ slug }: { slug: string }) {
               </span>
               <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
             </div>
+
+            {/* contextual bridge — each piece leads somewhere concrete */}
+            {post.related && (
+              <LocaleLink
+                href={post.related}
+                data-cursor
+                className="group mt-10 inline-flex items-baseline gap-3 text-accent transition-colors hover:text-chalk"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.3em]">→</span>
+                <span className="font-display text-base">{t.goFurther}</span>
+              </LocaleLink>
+            )}
           </div>
         </div>
       </article>

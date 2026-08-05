@@ -1,5 +1,5 @@
 /* ARDLABS® service worker — installable + basic offline shell. */
-const CACHE = "ardlabs-v2";
+const CACHE = "ardlabs-v3";
 const CORE = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -40,8 +40,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // static assets: cache-first
-  if (url.pathname.startsWith("/_next/static") || /\.(?:css|js|woff2?|svg|png|jpg|webp|avif)$/.test(url.pathname)) {
+  // content-hashed build output: safe to cache-first forever
+  if (url.pathname.startsWith("/_next/")) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>
@@ -52,6 +52,25 @@ self.addEventListener("fetch", (event) => {
             return res;
           })
       )
+    );
+    return;
+  }
+
+  // unversioned public/ assets (portraits, posters, icons): serve the cached
+  // copy instantly but ALWAYS revalidate in the background, so an in-place
+  // file replacement reaches returning visitors on their next view.
+  if (/\.(?:css|js|woff2?|svg|png|jpg|webp|avif)$/.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const refresh = fetch(request)
+          .then((res) => {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(request, copy)).catch(() => {});
+            return res;
+          })
+          .catch(() => cached);
+        return cached || refresh;
+      })
     );
   }
 });

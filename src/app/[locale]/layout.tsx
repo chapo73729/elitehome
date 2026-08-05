@@ -106,6 +106,12 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body>
+        {/* no-JS escape hatch: the boot overlay and motion-hidden copy are
+            revealed statically so the page is fully readable without
+            JavaScript (and for crawlers on a bad day). */}
+        <noscript>
+          <style>{`.boot-overlay{display:none!important}main [style]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
+        </noscript>
         <LocaleSync locale={locale} />
         <JsonLd />
         <Providers>{children}</Providers>
