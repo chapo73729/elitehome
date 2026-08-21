@@ -1,11 +1,16 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { INSIGHTS, getInsight, localizeInsight } from "@/lib/insights";
 import { PageHeaderFX } from "@/components/ui/PageHeaderFX";
 import { Reveal } from "@/components/ui/Reveal";
 import { ChapterNumeral } from "@/components/ui/ChapterNumeral";
 import { useLang, type Lang } from "@/lib/lang";
+import { copyText, toast } from "@/lib/toast";
+import { scrollToTarget } from "@/components/layout/SmoothScroll";
+import { SITE } from "@/lib/site";
 
 const T = {
   en: {
@@ -13,12 +18,18 @@ const T = {
     minRead: "min read",
     keepReading: "Keep reading",
     goFurther: "Go further",
+    contents: "Contents",
+    copyLink: "Copy link",
+    copied: "Link copied",
   },
   fr: {
     back: "← Perspectives",
     minRead: "min de lecture",
     keepReading: "Poursuivre la lecture",
     goFurther: "Aller plus loin",
+    contents: "Sommaire",
+    copyLink: "Copier le lien",
+    copied: "Lien copié",
   },
 };
 
@@ -32,9 +43,92 @@ function fmt(date: string, lang: Lang) {
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
+/** Thin accent progress bar pinned to the top edge — visible only while the
+ *  article body is actually being read. */
+function ReadingProgress({ target }: { target: React.RefObject<HTMLElement | null> }) {
+  const { scrollYProgress } = useScroll({
+    target,
+    offset: ["start start", "end end"],
+  });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.4 });
+  const opacity = useTransform(scrollYProgress, [0, 0.002, 0.998, 1], [0, 1, 1, 0]);
+  return (
+    <motion.div
+      aria-hidden
+      className="fixed inset-x-0 top-0 z-[90] h-[2px] origin-left bg-accent"
+      style={{ scaleX, opacity }}
+    />
+  );
+}
+
+/** Fixed left contents rail (wide screens only) — mono index of the article's
+ *  movements, with the active one lit. */
+function ContentsRail({
+  headings,
+  label,
+}: {
+  headings: string[];
+  label: string;
+}) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const els = headings
+      .map((_, i) => document.getElementById(`s-${i + 1}`))
+      .filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const idx = els.indexOf(e.target as HTMLElement);
+            if (idx >= 0) setActive(idx);
+          }
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [headings]);
+
+  return (
+    <nav
+      aria-label={label}
+      className="fixed left-8 top-1/2 z-20 hidden w-52 -translate-y-1/2 2xl:block"
+    >
+      <p className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-fog">{label}</p>
+      <ul className="mt-4 space-y-2.5">
+        {headings.map((h, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              data-cursor
+              onClick={() => scrollToTarget(`#s-${i + 1}`)}
+              className={`group flex w-full items-baseline gap-2.5 text-left transition-colors ${
+                active === i ? "text-chalk" : "text-fog hover:text-mist"
+              }`}
+            >
+              <span
+                className={`font-mono text-[0.6rem] tabular-nums ${
+                  active === i ? "text-accent" : ""
+                }`}
+              >
+                {pad2(i + 1)}
+              </span>
+              <span className="text-[0.78rem] leading-snug">{h}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function InsightArticleView({ slug }: { slug: string }) {
   const lang = useLang();
   const t = T[lang];
+  const articleRef = useRef<HTMLElement>(null);
 
   const base = getInsight(slug);
   if (!base) return null;
@@ -48,8 +142,16 @@ export function InsightArticleView({ slug }: { slug: string }) {
     .slice(0, 2)
     .map((p) => localizeInsight(p, lang));
 
+  const share = async () => {
+    const ok = await copyText(`${SITE.url}/${lang}/insights/${post.slug}`);
+    if (ok) toast(t.copied, "✓");
+  };
+
   return (
     <main className="relative">
+      <ReadingProgress target={articleRef} />
+      <ContentsRail headings={post.body.map((b) => b.heading)} label={t.contents} />
+
       {/* ---------- HEADER — ghost entry numeral, mono dateline register ---------- */}
       <section className="relative overflow-hidden pb-10 pt-40">
         <PageHeaderFX accent={post.accent} />
@@ -76,6 +178,14 @@ export function InsightArticleView({ slug }: { slug: string }) {
                     <span>
                       {post.readingMinutes} {t.minRead}
                     </span>
+                    <button
+                      type="button"
+                      data-cursor
+                      onClick={share}
+                      className="link-underline uppercase tracking-widest text-fog transition-colors hover:text-accent"
+                    >
+                      {t.copyLink}
+                    </button>
                   </div>
                 </Reveal>
                 <Reveal delay={0.12}>
@@ -95,13 +205,14 @@ export function InsightArticleView({ slug }: { slug: string }) {
       </section>
 
       {/* ---------- BODY — a single reading measure, numbered movements ---------- */}
-      <article className="relative z-10 bg-void pb-24 pt-10">
+      <article ref={articleRef} className="relative z-10 bg-void pb-24 pt-10">
         <div className="container-x">
           <div className="mx-auto max-w-[44rem]">
             {post.body.map((block, i) => (
               <section
                 key={block.heading}
-                className={i === 0 ? undefined : "mt-16 md:mt-20"}
+                id={`s-${i + 1}`}
+                className={`scroll-mt-28 ${i === 0 ? "" : "mt-16 md:mt-20"}`}
               >
                 <Reveal>
                   <div className="flex items-center gap-4">

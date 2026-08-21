@@ -9,6 +9,8 @@ import { ChapterNumeral } from "@/components/ui/ChapterNumeral";
 import { Compile } from "@/components/ui/Compile";
 import { useLang } from "@/lib/lang";
 import { usePerf } from "@/lib/perf";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
+import { CanvasMotif } from "@/components/ui/CanvasMotif";
 
 const T = {
   en: {
@@ -72,6 +74,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
   const lang = useLang();
   const t = T[lang];
   const perf = usePerf();
+  const quiet = useSafeReducedMotion() || perf;
 
   const base = getCase(slug);
   if (!base) return null;
@@ -91,6 +94,15 @@ export function CaseStudyView({ slug }: { slug: string }) {
       {/* ---------- HERO — giant title on the void, ghost numeral ---------- */}
       <section className="relative overflow-hidden pb-12 pt-40">
         <PageHeaderFX accent={w.accent} />
+        {/* the pole's living signature breathes behind the title — same
+            visual language as the services index, one canvas, IO-paused */}
+        {!quiet && pole && (
+          <div aria-hidden className="absolute inset-0 opacity-40">
+            <CanvasMotif variant={pole.motif} className="h-full w-full" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#050505] from-30% via-[#050505]/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] to-transparent" />
+          </div>
+        )}
         <div className="container-x relative">
           <ChapterNumeral n={caseIndex} label="CASE" />
 

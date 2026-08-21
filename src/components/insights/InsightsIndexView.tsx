@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { INSIGHTS, localizeInsight } from "@/lib/insights";
 import { PageHeaderFX } from "@/components/ui/PageHeaderFX";
@@ -16,6 +17,7 @@ const T = {
       "Long-form thinking on how we engineer software, platforms and AI systems — and why clarity, reliability and detail are the real primitives.",
     read: "READ",
     minRead: "min read",
+    all: "All",
   },
   fr: {
     home: "← Accueil",
@@ -25,6 +27,7 @@ const T = {
       "Une réflexion de fond sur la façon dont nous concevons logiciels, plateformes et systèmes d'IA — et pourquoi la clarté, la fiabilité et le détail sont les vrais fondamentaux.",
     read: "LIRE",
     minRead: "min de lecture",
+    all: "Tout",
   },
 };
 
@@ -47,6 +50,11 @@ export function InsightsIndexView() {
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((p) => localizeInsight(p, lang));
   const count = pad2(posts.length);
+
+  // category filter — chips derived from the localized posts themselves
+  const categories = [...new Set(posts.map((p) => p.category))];
+  const [cat, setCat] = useState<string | null>(null);
+  const shown = cat ? posts.filter((p) => p.category === cat) : posts;
 
   return (
     <main className="relative">
@@ -92,8 +100,29 @@ export function InsightsIndexView() {
       {/* ---------- INDEX — numbered hairline editorial rows, no cards ---------- */}
       <section className="relative z-10 bg-void pb-32 pt-8">
         <div className="container-x">
+          {/* category chips — instant client-side filter */}
+          <Reveal>
+            <div className="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label={t.eyebrow}>
+              {[null, ...categories].map((c) => (
+                <button
+                  key={c ?? "__all"}
+                  type="button"
+                  data-cursor
+                  onClick={() => setCat(c)}
+                  aria-pressed={cat === c}
+                  className={`rounded-full border px-4 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    cat === c
+                      ? "border-accent/60 bg-accent/15 text-accent"
+                      : "border-white/12 text-fog hover:border-accent/40 hover:text-mist"
+                  }`}
+                >
+                  {c ?? t.all}
+                </button>
+              ))}
+            </div>
+          </Reveal>
           <ul className="border-b border-white/[0.07]">
-            {posts.map((post, i) => (
+            {shown.map((post, i) => (
               <Reveal as="li" key={post.slug} delay={i * 0.06} className="hairline-t">
                 <LocaleLink
                   href={`/insights/${post.slug}`}
