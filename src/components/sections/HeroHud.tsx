@@ -98,10 +98,11 @@ export function HeroHud({ ready }: { ready: boolean }) {
         <div>{clock}</div>
       </motion.div>
 
-      {/* vertical right label */}
+      {/* vertical left label — the right rail belongs to the SectionNav dots,
+          so the wordmark reads bottom-up along the left edge instead */}
       <motion.div
         {...fade}
-        className="absolute right-12 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] text-[0.58rem] tracking-[0.45em]"
+        className="absolute left-12 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] text-[0.58rem] tracking-[0.45em]"
       >
         {t.wordmark}
       </motion.div>

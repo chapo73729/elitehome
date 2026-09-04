@@ -28,13 +28,13 @@ export function Button({
     href && !href.startsWith("#") ? localizePath(href, locale) : href;
 
   const base =
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-[color,transform] duration-500 active:scale-[0.97] active:duration-100 md:px-7 md:py-3.5 " +
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-[color,transform,box-shadow] duration-500 active:scale-[0.97] active:duration-100 md:px-7 md:py-3.5 " +
     // arrow glyphs passed as children nudge along on hover
     "[&_span[aria-hidden]]:transition-transform [&_span[aria-hidden]]:duration-200 [&_span[aria-hidden]]:ease-[cubic-bezier(0.23,1,0.32,1)] hover:[&_span[aria-hidden]]:translate-x-[3px]";
   const styles =
     variant === "primary"
-      ? "bg-chalk text-void hover:text-void"
-      : "text-chalk hairline hover:border-white/25";
+      ? "bg-chalk text-void hover:text-void hover:shadow-[0_12px_40px_-12px_color-mix(in_oklab,var(--color-accent)_65%,transparent)]"
+      : "text-chalk hairline bg-white/[0.02] backdrop-blur-sm hover:border-white/25";
 
   const handle = (e: React.MouseEvent) => {
     if (href?.startsWith("#")) {

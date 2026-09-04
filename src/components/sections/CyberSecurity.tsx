@@ -177,7 +177,7 @@ function DomainCard({ item, index }: { item: Item; index: number }) {
       <div
         tabIndex={0}
         onMouseEnter={() => audio.hover()}
-        className="spot-card lit-top group relative h-full rounded-lg border border-chalk/10 bg-chalk/[0.02] px-4 py-4 transition-colors duration-500 hover:bg-accent/[0.04] focus:outline-none focus-visible:border-accent/60 focus-visible:ring-1 focus-visible:ring-accent/50 md:px-5 md:py-5"
+        className="spot-card lit-top group relative h-full rounded-xl border border-chalk/10 bg-gradient-to-b from-chalk/[0.05] to-chalk/[0.01] px-4 py-4 transition-[background-color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-accent/25 hover:bg-accent/[0.04] hover:shadow-[0_18px_44px_-20px_color-mix(in_oklab,var(--color-accent)_40%,transparent)] focus:outline-none focus-visible:border-accent/60 focus-visible:ring-1 focus-visible:ring-accent/50 md:px-5 md:py-5"
       >
         <span aria-hidden className="pointer-events-none absolute left-2 top-2 h-2.5 w-2.5 border-l border-t border-accent/0 transition-colors duration-500 group-hover:border-accent/70 group-focus-visible:border-accent/70" />
         <span aria-hidden className="pointer-events-none absolute bottom-2 right-2 h-2.5 w-2.5 border-b border-r border-accent/0 transition-colors duration-500 group-hover:border-accent/70 group-focus-visible:border-accent/70" />

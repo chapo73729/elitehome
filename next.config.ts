@@ -31,9 +31,13 @@ const nextConfig: NextConfig = {
        script-src is the workable model for static output; script-src-attr
        'none' still blocks inline event-handler attributes as defence in
        depth. */
+    /* `next dev` serves eval-sourcemapped bundles and react-refresh, both of
+       which need 'unsafe-eval'; without it the dev site hydrates to a black
+       screen. Production keeps the strict policy. */
+    const dev = process.env.NODE_ENV === "development";
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
       "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",

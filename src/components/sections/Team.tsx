@@ -38,16 +38,24 @@ function initials(name: string) {
 function Portrait({ member }: { member: Member }) {
   const src = PORTRAIT_SRC[member.id] ?? null;
   return (
-    <div className="spot-card lit-top relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-chalk/10 bg-[#0a0b0d]">
+    <div className="spot-card lit-top relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-chalk/10 bg-[#0a0b0d] transition-shadow duration-700 group-hover:shadow-[0_28px_70px_-28px_color-mix(in_oklab,var(--color-accent)_38%,transparent)]">
       {src ? (
-        <Image
-          src={src}
-          alt={`${member.name} — ${member.role}`}
-          width={640}
-          height={800}
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] group-hover:grayscale-0"
-        />
+        <>
+          <Image
+            src={src}
+            alt={`${member.name} — ${member.role}`}
+            width={640}
+            height={800}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="h-full w-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] group-hover:grayscale-0"
+          />
+          {/* grounding scrim — settles the portrait into the void the way the
+              hero settles its type, and keeps the frame's lower edge rich */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#050505]/70 via-[#050505]/20 to-transparent"
+          />
+        </>
       ) : (
         <>
           {/* faint blueprint grid */}

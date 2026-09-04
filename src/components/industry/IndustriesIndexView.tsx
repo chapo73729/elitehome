@@ -4,6 +4,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { ChapterNumeral } from "@/components/ui/ChapterNumeral";
 import { Compile } from "@/components/ui/Compile";
+import { PageHeaderFX } from "@/components/ui/PageHeaderFX";
 import { useContent } from "@/lib/content";
 import { usePerf } from "@/lib/perf";
 
@@ -16,6 +17,7 @@ export function IndustriesIndexView() {
     <main className="relative">
       {/* ---------- HEADER — mega title on the void, ghost numeral ---------- */}
       <section className="relative overflow-hidden pb-10 pt-44">
+        <PageHeaderFX />
         <div className="container-x relative">
           <ChapterNumeral n="04" label="SERVICES" />
 
