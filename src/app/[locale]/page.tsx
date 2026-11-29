@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MarketingHome } from "@/components/marketing-home/MarketingHome";
 import { Experience } from "@/components/layout/Experience";
 import { i18nAlternates, isLocale, ogLocale, defaultLocale, type AppLocale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
@@ -26,6 +27,7 @@ export async function generateMetadata({
   };
 }
 
-export default function Home() {
-  return <Experience />;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return locale === "fr" ? <MarketingHome /> : <Experience />;
 }

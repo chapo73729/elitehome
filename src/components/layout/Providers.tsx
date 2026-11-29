@@ -37,7 +37,8 @@ import { useContent } from "@/lib/content";
  */
 export function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = stripLocale(pathname).rest === "/";
+  const { locale, rest } = stripLocale(pathname);
+  const isHome = rest === "/";
   const skip = useContent().common.skip;
 
   useEffect(() => {
@@ -45,6 +46,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
     initPerf();
     initAchievements();
   }, []);
+
+  if (isHome && locale === "fr") {
+    return (
+      <>
+        {children}
+        <CookieConsent />
+      </>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">

@@ -205,8 +205,7 @@ export const SERVICE_META: Record<string, Record<AppLocale, PageMeta>> = {
 };
 
 /**
- * Home / site default title + description, per locale. The FR wording
- * reuses the hero subtitle / SITE description already in content.ts.
+ * Home / site default title + description, per locale.
  */
 export const HOME_META: Record<AppLocale, PageMeta> = {
   en: {
@@ -215,9 +214,9 @@ export const HOME_META: Record<AppLocale, PageMeta> = {
       "ARDLABS® is a digital engineering studio. We design and build software, platforms and AI systems that are fast, reliable, and refined to the detail.",
   },
   fr: {
-    title: "ARDLABS® — Studio d'ingénierie numérique",
+    title: "ARDLABS® – Sites web 3D, applications et marketing IA",
     description:
-      "Studio d'ingénierie numérique : logiciels, plateformes et systèmes d'IA rapides, fiables et soignés jusqu'au détail.",
+      "ARDLABS crée des sites web immersifs, des applications sur mesure, des campagnes visuelles et des outils IA pour aider les entreprises à attirer et suivre leurs clients.",
   },
 };
 
