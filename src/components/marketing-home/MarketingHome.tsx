@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LampConfigurator } from "./LampConfigurator";
 import { MarketingInteractions } from "./MarketingInteractions";
 import "./marketing-home.css";
 
@@ -19,34 +20,85 @@ export function MarketingHome() {
 
       <main id="content-top" tabIndex={-1}>
         <section className="hero" id="hero" aria-labelledby="titre">
+          <div className="hero-photo">
+            <Image src="/images/marketing-home/arc-studio.webp" fill priority sizes="(max-width: 730px) 100vw, 84vw" alt="Lampe Arc en aluminium noir, éclairée par un trait vert fluo" />
+          </div>
           <div className="wrap hero-layout">
             <div className="hero-copy">
-              <p className="kicker"><span></span> Studio web, création et IA</p>
-              <h1 id="titre">Du premier regard <span>au premier contact.</span></h1>
-              <p className="hero-description">Nous créons des sites web, des expériences 3D, des applications et des contenus IA pour vous aider à attirer de nouveaux clients et à mieux suivre vos demandes.</p>
+              <p className="kicker"><span></span> Studio web, 3D et IA</p>
+              <h1 id="titre">Votre marque.<br /><em>En grand.</em></h1>
+              <p className="hero-description">Sites web immersifs, applications sur mesure et campagnes IA pour attirer des clients et donner suite à leurs demandes.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Parler de mon projet <span aria-hidden="true">↗</span></a>
-                <a className="button button-text" href="#services">Explorer nos services <span aria-hidden="true">↓</span></a>
+                <a className="button button-text" href="#demos">Essayer la démo <span aria-hidden="true">↓</span></a>
               </div>
             </div>
+            <a className="hero-credit" href="#demos"><span>ARC</span> Démo de lancement <i aria-hidden="true">↘</i></a>
+          </div>
+        </section>
 
-            <figure className="scene" id="scene">
-              <div className="scene-visual">
-                <Image id="scene-poster" width={1100} height={1100} priority sizes="(max-width: 730px) 100vw, 586px" src="/images/marketing-home/sculpture.jpg" alt="Anneau sculptural en métal noir aux reflets vert fluo" />
-                <canvas id="scene-canvas" tabIndex={0} aria-label="Sculpture en trois dimensions, orientable avec les flèches" hidden></canvas>
-              </div>
-              <figcaption className="scene-caption">
-                <span><i aria-hidden="true"></i> Sculpture numérique</span>
-                <div className="scene-controls" data-js="" hidden>
-                  <div id="rotation-controls" hidden>
-                    <button className="icon-button" type="button" data-rotate="-1" aria-label="Tourner à gauche">←</button>
-                    <button className="icon-button" type="button" data-rotate="1" aria-label="Tourner à droite">→</button>
+        <section className="demo-section" id="demos" aria-labelledby="demo-title">
+          <div className="section wrap">
+            <div className="section-head launch-heading">
+              <div><p className="kicker"><span></span> Démonstration · Produit fictif</p><h2 id="demo-title">D’une idée<br />au lancement.</h2></div>
+              <p>Voici Arc, une lampe imaginée pour cette démonstration. Configurez-la, découvrez sa campagne, puis simulez une demande commerciale.</p>
+            </div>
+            <LampConfigurator />
+            <div className="demos">
+              <article className="demo-card">
+                <div className="campaign-stage">
+                  <div className="campaign-frame" id="campaign-frame" data-format="wide">
+                    <Image src="/images/marketing-home/arc-campagne.webp" sizes="(max-width: 730px) 100vw, 650px" alt="Lampe Arc, éclairée en blanc chaud dans un salon en travertin" width={1440} height={960} />
+                    <div className="campaign-lettering" aria-hidden="true"><span>ARC</span>Le soir prend forme.</div>
                   </div>
-                  <button className="button button-small scene-toggle" id="scene-toggle" type="button" aria-pressed="false" aria-controls="scene-canvas">Activer la 3D <span aria-hidden="true">↗</span></button>
                 </div>
-              </figcaption>
-              <p className="scene-help" id="scene-status" role="status"></p>
-            </figure>
+                <div className="demo-body">
+                  <p className="demo-step">02 / Faire connaître</p>
+                  <h3>La campagne Arc</h3>
+                  <p>Déclinez le visuel de lancement pour une page d’accueil, une publication ou une story.</p>
+                  <div className="campaign-actions" data-js="" hidden>
+                    <div className="demo-options" role="group" aria-label="Format du visuel">
+                      <button type="button" data-format="wide" aria-pressed="true">Bannière</button>
+                      <button type="button" data-format="square" aria-pressed="false">Carré</button>
+                      <button type="button" data-format="story" aria-pressed="false">Story</button>
+                    </div>
+                    <button type="button" className="button button-small" id="arc-play" aria-haspopup="dialog">Voir le teaser <span aria-hidden="true">▷</span></button>
+                  </div>
+                  <dialog className="arc-film" id="arc-film" aria-labelledby="arc-film-title">
+                    <div className="arc-film-bar">
+                      <h4 id="arc-film-title">Teaser de lancement Arc</h4>
+                      <form method="dialog"><button className="button button-small">Fermer</button></form>
+                    </div>
+                    <video controls playsInline muted preload="none" poster="/images/marketing-home/arc-studio.webp" src="/images/marketing-home/arc-teaser.mp4" aria-label="Teaser silencieux montrant la lampe Arc en studio puis dans un salon" />
+                  </dialog>
+                </div>
+              </article>
+
+              <article className="demo-card">
+                <div className="crm-stage">
+                  <div className="crm" id="crm-demo">
+                    <div className="crm-title"><span className="crm-mark" aria-hidden="true">↗</span><strong>Suivi des demandes</strong></div>
+                    <div className="crm-filters demo-options" role="group" aria-label="Filtrer les demandes" data-js="" hidden>
+                      <button type="button" data-filter="toutes" aria-pressed="true">Toutes</button>
+                      <button type="button" data-filter="nouveau" aria-pressed="false">Nouvelles</button>
+                      <button type="button" data-filter="devis" aria-pressed="false">Devis envoyé</button>
+                    </div>
+                    <ul className="crm-rows">
+                      <li data-etat="nouveau" id="arc-incoming" hidden><div><strong>Nouvelle demande Arc</strong><small>Page de lancement</small></div><span className="crm-badge follow">Nouveau</span></li>
+                      <li data-etat="devis"><div><strong>Maison Épure</strong><small>Projet d’aménagement</small></div><span className="crm-badge">Devis envoyé</span></li>
+                      <li data-etat="nouveau"><div><strong>Studio Sillage</strong><small>Finition sur mesure</small></div><span className="crm-badge">Nouveau</span></li>
+                    </ul>
+                    <p id="crm-status" className="sr-only" role="status"></p>
+                  </div>
+                </div>
+                <div className="demo-body">
+                  <p className="demo-step">03 / Suivre</p>
+                  <h3>Du site au suivi client</h3>
+                  <p>Faites apparaître une demande fictive dans le tableau de suivi.</p>
+                  <button className="button button-small demo-request" type="button" id="arc-request" data-js="" hidden>Simuler une demande <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -80,56 +132,6 @@ export function MarketingHome() {
               <p>Centralisez vos contacts et vos devis, automatisez les relances ou ajoutez un assistant ou un modèle IA adapté à vos besoins.</p>
               <a className="service-link" href="#contact" data-service="CRM, IA et automatisation">Organiser mon suivi client <span aria-hidden="true">↗</span></a>
             </article>
-          </div>
-        </section>
-
-        <section className="demo-section" id="demos" aria-labelledby="demo-title">
-          <div className="section wrap">
-            <div className="section-head">
-              <div><p className="kicker"><span></span> Démonstrations</p><h2 id="demo-title">Du concret, à essayer.</h2></div>
-              <p>Une campagne en plusieurs formats et un exemple de suivi commercial. Ces démonstrations utilisent des projets et des données fictifs.</p>
-            </div>
-            <div className="demos">
-              <article className="demo-card">
-                <div className="campaign-stage">
-                  <div className="campaign-frame" id="campaign-frame" data-format="wide">
-                    <Image src="/images/marketing-home/campagne.jpg" sizes="(max-width: 730px) 100vw, 650px" alt="Flacon ivoire sur un socle de roche volcanique, éclairé par un rayon de soleil" width={1200} height={800} decoding="async" loading="lazy" />
-                  </div>
-                </div>
-                <div className="demo-body">
-                  <h3>Une campagne, trois formats</h3>
-                  <p>Essayez le même visuel en bannière, en publication carrée et en story.</p>
-                  <div className="demo-options" role="group" aria-label="Format du visuel" data-js="" hidden>
-                    <button type="button" data-format="wide" aria-pressed="true">Bannière</button>
-                    <button type="button" data-format="square" aria-pressed="false">Carré</button>
-                    <button type="button" data-format="story" aria-pressed="false">Story</button>
-                  </div>
-                </div>
-              </article>
-
-              <article className="demo-card">
-                <div className="crm-stage">
-                  <div className="crm" id="crm-demo">
-                    <div className="crm-title"><span className="crm-mark" aria-hidden="true">↗</span><strong>Suivi des demandes</strong></div>
-                    <div className="crm-filters demo-options" role="group" aria-label="Filtrer les demandes" data-js="" hidden>
-                      <button type="button" data-filter="toutes" aria-pressed="true">Toutes</button>
-                      <button type="button" data-filter="relance" aria-pressed="false">À relancer</button>
-                      <button type="button" data-filter="devis" aria-pressed="false">Devis envoyé</button>
-                    </div>
-                    <ul className="crm-rows">
-                      <li data-etat="relance"><div><strong>Atelier Noroît</strong><small>Refonte de site</small></div><span className="crm-badge follow">À relancer</span></li>
-                      <li data-etat="devis"><div><strong>Maison Épure</strong><small>Campagne produit</small></div><span className="crm-badge">Devis envoyé</span></li>
-                      <li data-etat="nouveau"><div><strong>Studio Sillage</strong><small>Application de réservation</small></div><span className="crm-badge">Nouveau</span></li>
-                    </ul>
-                    <p id="crm-status" className="sr-only" role="status"></p>
-                  </div>
-                </div>
-                <div className="demo-body">
-                  <h3>Vos prospects au même endroit</h3>
-                  <p>Filtrez les demandes par étape pour savoir qui relancer et quels devis sont partis.</p>
-                </div>
-              </article>
-            </div>
           </div>
         </section>
 
