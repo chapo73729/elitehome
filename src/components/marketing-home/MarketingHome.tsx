@@ -158,7 +158,7 @@ export function MarketingHome() {
           <div className="wrap contact-layout">
             <div>
               <p className="kicker"><span></span> Contact</p>
-              <h2 id="contact-title">Parlons de<br>votre projet.</h2>
+              <h2 id="contact-title">Parlons de<br />votre projet.</h2>
               <p>Vous avez un objectif ou simplement une idée&nbsp;? Dites-nous ce que vous aimeriez améliorer.</p>
               <a className="contact-email" href="mailto:info@ardlabs.eu">info@ardlabs.eu <span aria-hidden="true">↗</span></a>
               <Link className="online-contact" href="/fr/contact">Utiliser le formulaire en ligne <span aria-hidden="true">↗</span></Link>
