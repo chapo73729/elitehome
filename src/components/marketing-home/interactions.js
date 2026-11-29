@@ -5,48 +5,6 @@ export function initMarketingHome(root) {
   const listen = (target, type, handler) => {
     target.addEventListener(type, handler, { signal: controller.signal });
   };
-  const campaignFrame = root.querySelector('#campaign-frame');
-  const formats = root.querySelectorAll('button[data-format]');
-  formats.forEach(button => {
-    listen(button, 'click', () => {
-      campaignFrame.dataset.format = button.dataset.format;
-      formats.forEach(format => format.setAttribute('aria-pressed', String(format === button)));
-    });
-  });
-
-  const film = root.querySelector('#arc-film');
-  const filmPlayer = film.querySelector('video');
-  listen(root.querySelector('#arc-play'), 'click', () => {
-    film.showModal();
-    filmPlayer.currentTime = 0;
-    filmPlayer.play().catch(() => { /* The native controls allow manual playback. */ });
-  });
-  listen(film, 'close', () => filmPlayer.pause());
-
-  const filters = root.querySelectorAll('button[data-filter]');
-  const requests = root.querySelectorAll('.crm-rows li');
-  const incoming = root.querySelector('#arc-incoming');
-  const crmStatus = root.querySelector('#crm-status');
-  let simulated = false;
-
-  function filterRequests(filter) {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === filter)));
-    requests.forEach(row => {
-      row.hidden = (row === incoming && !simulated) || (filter !== 'toutes' && filter !== row.dataset.etat);
-    });
-    const count = [...requests].filter(row => !row.hidden).length;
-    crmStatus.textContent = count === 1 ? '1 demande affichée' : `${count} demandes affichées`;
-  }
-
-  filters.forEach(button => listen(button, 'click', () => filterRequests(button.dataset.filter)));
-  listen(root.querySelector('#arc-request'), 'click', () => {
-    simulated = true;
-    const finish = root.querySelector('[data-arc-finish]').dataset.arcFinish;
-    incoming.querySelector('small').textContent = `Site Arc · Finition ${finish}`;
-    filterRequests('nouveau');
-    crmStatus.textContent = 'La demande fictive Arc a été ajoutée aux nouvelles demandes.';
-  });
-
   const form = root.querySelector('#contact-form');
   const service = root.querySelector('#service-select');
   const formStatus = root.querySelector('#form-status');

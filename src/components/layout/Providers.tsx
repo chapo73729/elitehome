@@ -47,7 +47,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     initAchievements();
   }, []);
 
-  if (isHome && locale === "fr") {
+  if (locale === "fr" && (isHome || rest === "/atelier")) {
     return (
       <>
         {children}
