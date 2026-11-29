@@ -6,27 +6,27 @@ import "./marketing-home.css";
 export function MarketingHome() {
   return (
     <div className="marketing-home">
-      <a className="skip" href="#contenu">Aller au contenu</a>
+      <a className="skip" href="#content-top">Aller au contenu</a>
       <header className="header" id="haut">
         <div className="wrap header-inner">
           <a className="brand" href="#haut" aria-label="ARDLABS, accueil"><i aria-hidden="true"></i>ARDLABS<sup>®</sup></a>
           <nav className="navigation" aria-label="Navigation principale">
-            <a href="#expertises">Expertises</a><a href="#demos">Démonstrations</a><a href="#methode">Méthode</a>
+            <a href="#services">Expertises</a><a href="#demos">Démonstrations</a><a href="#methode">Méthode</a>
           </nav>
           <a className="button button-small header-cta" href="#contact">Parler de mon projet <span aria-hidden="true">↗</span></a>
         </div>
       </header>
 
-      <main id="contenu" tabIndex={-1}>
-        <section className="hero" aria-labelledby="titre">
+      <main id="content-top" tabIndex={-1}>
+        <section className="hero" id="hero" aria-labelledby="titre">
           <div className="wrap hero-layout">
             <div className="hero-copy">
               <p className="kicker"><span></span> Studio web, création et IA</p>
-              <h1 id="titre">Du premier regard<span>au premier contact.</span></h1>
+              <h1 id="titre">Du premier regard <span>au premier contact.</span></h1>
               <p className="hero-description">Nous créons des sites web, des expériences 3D, des applications et des contenus IA pour vous aider à attirer de nouveaux clients et à mieux suivre vos demandes.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Parler de mon projet <span aria-hidden="true">↗</span></a>
-                <a className="button button-text" href="#expertises">Explorer nos services <span aria-hidden="true">↓</span></a>
+                <a className="button button-text" href="#services">Explorer nos services <span aria-hidden="true">↓</span></a>
               </div>
             </div>
 
@@ -50,7 +50,7 @@ export function MarketingHome() {
           </div>
         </section>
 
-        <section className="section wrap" id="expertises" aria-labelledby="services-title">
+        <section className="section wrap" id="services" aria-labelledby="services-title">
           <div className="section-head">
             <div><p className="kicker"><span></span> Expertises</p><h2 id="services-title">Que voulez-vous améliorer&nbsp;?</h2></div>
             <p>Un premier site, une campagne ou un outil pour votre équipe. Nous partons de votre besoin, quel que soit le point de départ.</p>
